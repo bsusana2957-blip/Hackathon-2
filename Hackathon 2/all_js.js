@@ -200,7 +200,129 @@ function render() {
   renderMacro("sugar", sugar);
   renderList(ui.mealList, dayData.meals, renderMeal, "No meals logged for this day yet.");
   renderList(ui.workoutList, dayData.workouts, renderWorkout, "No workouts logged for this day yet.");
+
+  document.querySelectorAll("[data-goal]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.goal) === goal));
+  });
 }
+
+function makeId() {
+  return window.crypto && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+/* ---------- Sidebar tabs + dropdown menus ---------- */
+const TAB_FOR_SECTION = { overview: "overview", meals: "meals", nutrients: "meals", workouts: "workouts", goals: "goals" };
+const mobileNav = window.matchMedia("(max-width: 760px)");
+
+function setActiveTab(tabName) {
+  document.querySelectorAll(".nav-tab").forEach((tab) => {
+    const isActive = tab.dataset.target === tabName;
+    tab.classList.toggle("active", isActive);
+    if (isActive) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  });
+}
+
+function setMenuOpen(group, open) {
+  group.classList.toggle("open", open);
+  group.querySelector(".nav-tab").setAttribute("aria-expanded", String(open));
+}
+
+function closeAllMenus(except) {
+  document.querySelectorAll(".nav-group.open").forEach((group) => {
+    if (group !== except) setMenuOpen(group, false);
+  });
+}
+
+function goToSection(id) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  if (location.hash === `#${id}`) {
+    // Re-trigger the highlight animation when the same section is chosen again.
+    section.style.animation = "none";
+    void section.offsetWidth;
+    section.style.animation = "";
+  }
+  location.hash = id; // drives the :target highlight in the CSS
+  section.scrollIntoView({ behavior: "smooth", block: id === "overview" ? "start" : "center" });
+  setActiveTab(TAB_FOR_SECTION[id] || "overview");
+}
+
+function setCalorieGoal(value) {
+  ui.calorieGoal.value = String(value);
+  appState.calorieGoal = Number(value);
+  saveState();
+  render();
+  showToast(`Daily goal set to ${formatNumber(value)} kcal.`);
+}
+
+document.querySelectorAll(".nav-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const group = tab.closest(".nav-group");
+    const willOpen = !group.classList.contains("open");
+    closeAllMenus(group);
+    setMenuOpen(group, willOpen);
+    setActiveTab(tab.dataset.target);
+    // On desktop, clicking a tab also takes you to its section.
+    if (!mobileNav.matches) goToSection(tab.dataset.target);
+  });
+});
+
+document.querySelectorAll(".submenu").forEach((menu) => {
+  menu.addEventListener("click", (event) => {
+    const item = event.target.closest("button");
+    if (!item) return;
+
+    if (item.dataset.goto) goToSection(item.dataset.goto);
+    if (item.dataset.goal) setCalorieGoal(Number(item.dataset.goal));
+
+    switch (item.dataset.action) {
+      case "today":
+        currentDate = getTodayKey();
+        ui.selectedDate.value = currentDate;
+        render();
+        goToSection("overview");
+        showToast("Showing today.");
+        break;
+      case "pick-date":
+        ui.selectedDate.focus();
+        if (typeof ui.selectedDate.showPicker === "function") {
+          try { ui.selectedDate.showPicker(); } catch { /* some browsers block this; focus is enough */ }
+        }
+        break;
+      case "add-meal":
+        openDialog(ui.mealDialog, ui.mealTime);
+        break;
+      case "add-workout":
+        openDialog(ui.workoutDialog, ui.workoutTime);
+        break;
+    }
+
+    // On mobile the menu floats over the page, so close it after a choice.
+    if (mobileNav.matches) closeAllMenus();
+  });
+});
+
+document.addEventListener("click", (event) => {
+  if (mobileNav.matches && !event.target.closest(".nav-group")) closeAllMenus();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const openGroup = document.querySelector(".nav-group.open");
+  if (openGroup) {
+    setMenuOpen(openGroup, false);
+    openGroup.querySelector(".nav-tab").focus();
+  }
+});
+
+mobileNav.addEventListener("change", () => closeAllMenus());
+
+// Highlight the right tab if the page loads with a section in the URL.
+const initialSection = location.hash.slice(1);
+if (TAB_FOR_SECTION[initialSection]) setActiveTab(TAB_FOR_SECTION[initialSection]);
 
 function openDialog(dialog, timeInput) {
   setCurrentTime(timeInput);
@@ -231,7 +353,7 @@ ui.mealForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = new FormData(ui.mealForm);
   const meal = {
-    id: crypto.randomUUID(),
+    id: makeId(),
     name: String(form.get("name")).trim(),
     type: String(form.get("type")),
     time: String(form.get("time")),
@@ -262,7 +384,7 @@ ui.workoutForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = new FormData(ui.workoutForm);
   const workout = {
-    id: crypto.randomUUID(),
+    id: makeId(),
     type: String(form.get("type")),
     time: String(form.get("time")),
     duration: Number(form.get("duration")),

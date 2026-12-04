@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f6f7f3">
-  <title>Daywell — Your health, in rhythm</title>
   <link rel="stylesheet" href="style.css">
+  <title>Daywell — Your health, in rhythm</title>
 </head>
 <body>
   <div class="app">
@@ -18,10 +18,40 @@
       </div>
       <div class="nav-label">Workspace</div>
       <nav class="nav">
-        <a class="active" href="#overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Overview</a>
-        <a href="#meals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10h16M6 10l1 10h10l1-10M9 10V6a3 3 0 0 1 6 0v4M3 10h18"/></svg>Nutrition</a>
-        <a href="#workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7v10M3.5 9v6M17.5 7v10M20.5 9v6M6.5 12h11"/></svg>Workouts</a>
-        <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Daily goals</a>
+        <div class="nav-group" data-tab="overview">
+          <button class="nav-tab active" type="button" data-target="overview" aria-expanded="false" aria-controls="menu-overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Overview</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="submenu" id="menu-overview"><div class="submenu-inner">
+            <button type="button" data-goto="overview">Back to top</button>
+            <button type="button" data-action="today">Jump to today</button>
+            <button type="button" data-action="pick-date">Pick a date…</button>
+          </div></div>
+        </div>
+        <div class="nav-group" data-tab="meals">
+          <button class="nav-tab" type="button" data-target="meals" aria-expanded="false" aria-controls="menu-meals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10h16M6 10l1 10h10l1-10M9 10V6a3 3 0 0 1 6 0v4M3 10h18"/></svg><span>Nutrition</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="submenu" id="menu-meals"><div class="submenu-inner">
+            <button type="button" data-action="add-meal">+ Add a meal</button>
+            <button type="button" data-goto="meals">Today's meals</button>
+            <button type="button" data-goto="nutrients">Nutrient breakdown</button>
+          </div></div>
+        </div>
+        <div class="nav-group" data-tab="workouts">
+          <button class="nav-tab" type="button" data-target="workouts" aria-expanded="false" aria-controls="menu-workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7v10M3.5 9v6M17.5 7v10M20.5 9v6M6.5 12h11"/></svg><span>Workouts</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="submenu" id="menu-workouts"><div class="submenu-inner">
+            <button type="button" data-action="add-workout">+ Log a workout</button>
+            <button type="button" data-goto="workouts">Movement today</button>
+          </div></div>
+        </div>
+        <div class="nav-group" data-tab="goals">
+          <button class="nav-tab" type="button" data-target="goals" aria-expanded="false" aria-controls="menu-goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Daily goals</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="submenu" id="menu-goals"><div class="submenu-inner">
+            <button type="button" data-goto="goals">View progress</button>
+            <div class="submenu-label">Calorie goal</div>
+            <button type="button" data-goal="1800">1,800 kcal</button>
+            <button type="button" data-goal="2000">2,000 kcal</button>
+            <button type="button" data-goal="2200">2,200 kcal</button>
+            <button type="button" data-goal="2500">2,500 kcal</button>
+          </div></div>
+        </div>
       </nav>
       <div class="sidebar-bottom">
         <div class="tip-card">
@@ -96,7 +126,7 @@
             </div>
           </article>
 
-          <article class="card macro-card">
+          <article class="card macro-card" id="nutrients">
             <div class="card-heading">
               <div><h2 class="card-title">Nutrients</h2><p class="card-subtitle">Your daily intake at a glance</p></div>
               <span class="goal-note">Daily targets</span>
@@ -187,6 +217,8 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="all_js.js"></script>
 
 </body>
 </html>
+
