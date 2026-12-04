@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Daywell — Your health, in rhythm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7.5-4.4-7.5-10.1A4.3 4.3 0 0 1 12 7.5a4.3 4.3 0 0 1 7.5 2.4C19.5 15.6 12 20 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 12h3l1.2-2.2 2.1 4.3 1.1-2.1h2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        daywell
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav">
+        <a class="active" href="#overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Overview</a>
+        <a href="#meals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10h16M6 10l1 10h10l1-10M9 10V6a3 3 0 0 1 6 0v4M3 10h18"/></svg>Nutrition</a>
+        <a href="#workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7v10M3.5 9v6M17.5 7v10M20.5 9v6M6.5 12h11"/></svg>Workouts</a>
+        <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Daily goals</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <div class="tip-icon" aria-hidden="true">✦</div>
+          <strong>A little goes a long way</strong>
+          <p>Small, consistent choices add up. Keep showing up for yourself.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar" aria-hidden="true">Y</div>
+          <div><strong>Your day, your pace</strong><span>Personal dashboard</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div class="date-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"/></svg>
+          <span id="topDate">Today</span>
+        </div>
+        <div class="top-actions">
+          <input class="date-picker" id="selectedDate" type="date" aria-label="Choose a date">
+          <button class="icon-button" id="todayButton" type="button" aria-label="Go to today" title="Go to today">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-2.3-5.7L20 8"/><path d="M20 3.5V8h-4.5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="welcome">
+          <div>
+            <div class="eyebrow">Your daily snapshot</div>
+            <h1>Make today a good day.</h1>
+            <p>A little check-in goes a long way. Here's how you're doing.</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="button button-secondary" type="button" id="addWorkoutButton">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 7v10M3.5 9v6M17.5 7v10M20.5 9v6M6.5 12h11"/></svg>
+              Log workout
+            </button>
+            <button class="button button-primary" type="button" id="addMealButton">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Add a meal
+            </button>
+          </div>
+        </section>
+
+        <section class="grid" aria-label="Daily health summary">
+          <article class="card calorie-card" id="goals">
+            <div class="card-heading">
+              <div><h2 class="card-title">Calories</h2><p class="card-subtitle">A balanced day starts here</p></div>
+              <select class="select-small" id="calorieGoal" aria-label="Daily calorie goal">
+                <option value="1800">Goal: 1,800</option>
+                <option value="2000" selected>Goal: 2,000</option>
+                <option value="2200">Goal: 2,200</option>
+                <option value="2500">Goal: 2,500</option>
+              </select>
+            </div>
+            <div class="calorie-layout">
+              <div class="ring" role="img" aria-label="Calories consumed progress">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="49"></circle>
+                  <circle class="ring-progress" id="calorieRing" cx="60" cy="60" r="49" stroke-dasharray="0 308"></circle>
+                </svg>
+                <div class="ring-label"><strong id="calorieTotal">0</strong><span>kcal eaten</span></div>
+              </div>
+              <div class="calorie-stats">
+                <div class="stat-line"><i class="stat-dot" aria-hidden="true"></i><span>Daily goal</span><strong id="calorieGoalLabel">2,000 kcal</strong></div>
+                <div class="stat-line"><i class="stat-dot orange" aria-hidden="true"></i><span>Remaining</span><strong id="calorieRemaining">2,000 kcal</strong></div>
+                <div class="stat-line"><i class="stat-dot gray" aria-hidden="true"></i><span>Meals logged</span><strong id="mealCount">0 meals</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card macro-card">
+            <div class="card-heading">
+              <div><h2 class="card-title">Nutrients</h2><p class="card-subtitle">Your daily intake at a glance</p></div>
+              <span class="goal-note">Daily targets</span>
+            </div>
+            <div class="macro-list">
+              <div class="macro-row">
+                <div class="macro-name"><i class="macro-dot protein" aria-hidden="true"></i>Protein</div>
+                <div class="macro-track" role="progressbar" aria-label="Protein intake" aria-valuemin="0" aria-valuemax="100"><div class="macro-fill protein" id="proteinBar"></div></div>
+                <div class="macro-value"><strong id="proteinValue">0</strong> / 120 g</div>
+              </div>
+              <div class="macro-row">
+                <div class="macro-name"><i class="macro-dot fat" aria-hidden="true"></i>Fat</div>
+                <div class="macro-track" role="progressbar" aria-label="Fat intake" aria-valuemin="0" aria-valuemax="100"><div class="macro-fill fat" id="fatBar"></div></div>
+                <div class="macro-value"><strong id="fatValue">0</strong> / 70 g</div>
+              </div>
+              <div class="macro-row">
+                <div class="macro-name"><i class="macro-dot sugar" aria-hidden="true"></i>Sugar</div>
+                <div class="macro-track" role="progressbar" aria-label="Sugar intake" aria-valuemin="0" aria-valuemax="100"><div class="macro-fill sugar" id="sugarBar"></div></div>
+                <div class="macro-value"><strong id="sugarValue">0</strong> / 50 g</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card meals-card" id="meals">
+            <div class="card-heading">
+              <div><h2 class="card-title">Today's meals</h2><p class="card-subtitle">Nutrition, one meal at a time</p></div>
+              <button class="text-link" type="button" id="mealsAddLink">+ Add meal</button>
+            </div>
+            <div class="meal-list" id="mealList" aria-live="polite"></div>
+          </article>
+
+          <article class="card workout-card" id="workouts">
+            <div class="card-heading">
+              <div><h2 class="card-title">Movement today</h2><p class="card-subtitle">Every bit of movement counts</p></div>
+              <button class="text-link" type="button" id="workoutAddLink">+ Log workout</button>
+            </div>
+            <div class="workout-summary">
+              <div class="workout-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7v10M3.5 9v6M17.5 7v10M20.5 9v6M6.5 12h11"/></svg>
+              </div>
+              <div><strong id="workoutTotal">0 min active</strong><span id="workoutSubtitle">Ready when you are</span></div>
+            </div>
+            <div class="workout-list" id="workoutList" aria-live="polite"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="mealDialog" aria-labelledby="mealDialogTitle">
+    <form class="dialog-inner" id="mealForm">
+      <div class="dialog-header">
+        <div><h2 id="mealDialogTitle">Add a meal</h2><p>Capture the details, not just the calories.</p></div>
+        <button class="close-button" type="button" data-close="mealDialog" aria-label="Close">×</button>
+      </div>
+      <div class="form-grid">
+        <div class="field full"><label for="mealName">Meal or food</label><input id="mealName" name="name" maxlength="60" placeholder="e.g. Avocado toast" required></div>
+        <div class="field"><label for="mealType">Meal type</label><select id="mealType" name="type"><option>Breakfast</option><option>Lunch</option><option selected>Snack</option><option>Dinner</option></select></div>
+        <div class="field"><label for="mealTime">Time</label><input id="mealTime" name="time" type="time" required></div>
+        <div class="field"><label for="mealCalories">Calories (kcal)</label><input id="mealCalories" name="calories" type="number" min="0" max="10000" step="1" placeholder="350" required></div>
+        <div class="field"><label for="mealProtein">Protein (g)</label><input id="mealProtein" name="protein" type="number" min="0" max="1000" step="0.1" placeholder="18" required></div>
+        <div class="field"><label for="mealFat">Fat (g)</label><input id="mealFat" name="fat" type="number" min="0" max="1000" step="0.1" placeholder="12" required></div>
+        <div class="field"><label for="mealSugar">Sugar (g)</label><input id="mealSugar" name="sugar" type="number" min="0" max="1000" step="0.1" placeholder="6" required></div>
+        <p class="form-hint">Nutrition values are per meal. For packaged food, check the label for the most accurate numbers.</p>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" type="button" data-close="mealDialog">Cancel</button>
+        <button class="button button-primary" type="submit">Save meal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="workoutDialog" aria-labelledby="workoutDialogTitle">
+    <form class="dialog-inner" id="workoutForm">
+      <div class="dialog-header">
+        <div><h2 id="workoutDialogTitle">Log a workout</h2><p>Record your movement and celebrate showing up.</p></div>
+        <button class="close-button" type="button" data-close="workoutDialog" aria-label="Close">×</button>
+      </div>
+      <div class="form-grid">
+        <div class="field full"><label for="workoutType">Activity</label><select id="workoutType" name="type"><option>Walking</option><option>Running</option><option>Cycling</option><option>Strength training</option><option>Yoga</option><option>Swimming</option><option>Other</option></select></div>
+        <div class="field"><label for="workoutTime">Start time</label><input id="workoutTime" name="time" type="time" required></div>
+        <div class="field"><label for="workoutDuration">Duration (minutes)</label><input id="workoutDuration" name="duration" type="number" min="1" max="1440" step="1" placeholder="30" required></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" type="button" data-close="workoutDialog">Cancel</button>
+        <button class="button button-primary" type="submit">Save workout</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
