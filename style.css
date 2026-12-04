@@ -286,8 +286,47 @@ body {
 
 .brand { color: #355a3c; }
 .brand-mark { border-radius: 13px 13px 13px 5px; background: #e9f0d7; color: #537f5b; }
-.nav a.active { background: #e9f0d7; color: #3d6848; }
-.nav a:hover { background: #f4f1e7; color: #3d6848; }
+.nav a {
+	position: relative;
+	border: 1px solid transparent;
+	transition: background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.nav a.active {
+	border-color: #d7e4c9;
+	background: #e9f0d7;
+	color: #315d3b;
+	box-shadow: inset 3px 0 #668d55, 0 3px 9px rgb(75 105 63 / 8%);
+	font-weight: 750;
+}
+.nav a.active svg { color: #527d4d; }
+.nav a:not(.active):hover {
+	border-color: #eee5cf;
+	background: #fff5df;
+	color: #805a31;
+	box-shadow: 0 3px 10px rgb(104 82 44 / 7%);
+	transform: translateX(3px);
+}
+.nav a:not(.active):hover svg { color: #bd8247; }
+.nav a:active { transform: translateX(1px) scale(.985); }
+.nav a.active:hover { background: #e3edce; }
+
+/* Make the destination section respond to sidebar navigation too. */
+.card[id] { scroll-margin-top: 24px; }
+.card:target {
+	border-color: #9ab982;
+	box-shadow: 0 0 0 4px rgb(131 170 112 / 18%), 0 14px 32px rgb(70 94 54 / 10%);
+	animation: section-arrive .55s ease-out;
+}
+#overview:target .welcome {
+	border-radius: 14px;
+	box-shadow: 0 0 0 7px rgb(233 240 215 / 75%);
+	animation: section-arrive .55s ease-out;
+}
+
+@keyframes section-arrive {
+	0% { transform: translateY(5px); }
+	100% { transform: translateY(0); }
+}
 .tip-card { border-color: #eee5c9; background: #fff8df; }
 .tip-icon { color: #df9b50; }
 .tip-card strong { color: #685735; }
